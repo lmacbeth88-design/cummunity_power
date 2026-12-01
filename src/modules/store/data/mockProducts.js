@@ -18,7 +18,7 @@ export const mockProducts = [
     price: 4500,
     currency: 'MXN',
     description: 'Tubo para pole dance, ambas funciones (estático y giratorio).',
-    image: '/assets/images/tubo-pole.jpg',
+    image: `${import.meta.env.BASE_URL}assets/images/tubo-pole.jpg`,
     sizes: null,
     colors: null,
     inStock: true,

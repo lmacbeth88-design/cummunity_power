@@ -38,9 +38,9 @@ export default function StudioCarousel({ onStudioClick }) {
             className="min-w-full flex flex-col items-center justify-center text-center cursor-pointer"
             onClick={() => onStudioClick?.(item)}
           >
-            <div className="w-20 h-20 rounded-full glass-base border-2 border-purple-500/40 flex items-center justify-center mb-4 overflow-hidden">
+            <div className="w-24 h-24 glass-base border-2 border-purple-500/40 flex items-center justify-center mb-4">
               {item.logo ? (
-                <img src={item.logo} alt={item.name} className="w-full h-full object-cover" />
+                <img src={item.logo} alt={item.name} className="w-full h-full object-contain" />
               ) : (
                 <span className="text-3xl">{item.emoji}</span>
               )}

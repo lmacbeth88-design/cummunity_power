@@ -151,4 +151,18 @@ export const mockProducts = [
     featured: true,
     studioId: null,
   },
+  {
+    id: 'prod-011',
+    name: 'Tubo para Pole dance',
+    category: PRODUCT_CATEGORIES.EQUIPAMIENTO,
+    price: 4500,
+    currency: 'MXN',
+    description: 'Tubo para pole dance, ambas funciones (estático y giratorio).',
+    image: null,
+    sizes: null,
+    colors: null,
+    inStock: true,
+    featured: false,
+    studioId: null,
+  },
 ];

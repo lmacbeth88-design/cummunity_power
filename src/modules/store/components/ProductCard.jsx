@@ -23,7 +23,7 @@ export default function ProductCard({ product, onAddToCart }) {
         ) : (
           <div className="flex flex-col items-center text-[#A1A1AA]">
             <span className="text-3xl mb-1">📦</span>
-            <span className="text-[9px]">Foto próximamente</span>
+            <span className="text-[9px]">AQUI TU PRODUCTO</span>
           </div>
         )}
         {/* Badges superpuestos */}

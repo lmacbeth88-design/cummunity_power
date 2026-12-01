@@ -1,11 +1,14 @@
 import { useState, useMemo } from 'react';
 import { LEVELS, STATUS } from './data/mockClients';
 import { useStudio } from '../../context/StudioContext';
+import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
 import { SearchBar, Select, Badge, Button, Modal } from '../../components/ui';
 import ClientCard from './components/ClientCard';
 import ClientTable from './components/ClientTable';
 import ClientForm from './components/ClientForm';
+import UserRegistrationModal from './components/UserRegistrationModal';
+import { ROLES } from '../../context/AuthContext';
 
 export default function ClientsView() {
   const { currentStudio } = useStudio();
@@ -18,6 +21,8 @@ export default function ClientsView() {
   const [formOpen, setFormOpen] = useState(false);
   const [editingClient, setEditingClient] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [userRegOpen, setUserRegOpen] = useState(false);
+  const { isAdminEstudio } = useAuth();
 
   const filteredClients = useMemo(() => {
     return clients.filter((client) => {
@@ -72,6 +77,11 @@ export default function ClientsView() {
           <Badge variant="purple" className="ml-2">{filteredClients.length}</Badge>
         </h2>
         <Button variant="primary" size="sm" onClick={handleAdd}>+ Nueva Alumna</Button>
+        {isAdminEstudio && (
+          <Button variant="outline" size="sm" onClick={() => setUserRegOpen(true)}>
+            + Registrar Usuario
+          </Button>
+        )}
       </div>
 
       <div className="flex flex-col sm:flex-row gap-3">
@@ -101,6 +111,14 @@ export default function ClientsView() {
         onSave={handleSave}
         client={editingClient}
         studioId={currentStudio.id}
+      />
+
+      {/* Registro de usuarios con acceso (Admin de Estudio) */}
+      <UserRegistrationModal
+        open={userRegOpen}
+        onClose={() => setUserRegOpen(false)}
+        initialRole={ROLES.ALUMNA}
+        initialStudioId={currentStudio.id}
       />
 
       {/* Delete Confirmation */}

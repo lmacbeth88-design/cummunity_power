@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useStudio } from '../../context/StudioContext';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth, ROLES } from '../../context/AuthContext';
 import {
   Card,
   Badge,
@@ -11,6 +11,7 @@ import {
 } from '../../components/ui';
 import StudioForm from './components/StudioForm';
 import StudioDetail from './components/StudioDetail';
+import UserRegistrationModal from '../../modules/clients/components/UserRegistrationModal';
 import { STUDIO_STATUS } from './data/mockStudios';
 
 /**
@@ -36,6 +37,7 @@ export default function StudiosView() {
   const [editingStudio, setEditingStudio] = useState(null);
   const [detailStudio, setDetailStudio] = useState(null);
   const [deleteConfirm, setDeleteConfirm] = useState(null);
+  const [userRegOpen, setUserRegOpen] = useState(false);
 
   // Filtrado
   const filteredStudios = useMemo(() => {
@@ -106,9 +108,14 @@ export default function StudiosView() {
           </p>
         </div>
         {isAdminGeneral && (
-          <Button variant="primary" size="md" onClick={handleAdd}>
-            + Agregar Estudio
-          </Button>
+          <>
+            <Button variant="primary" size="md" onClick={handleAdd}>
+              + Agregar Estudio
+            </Button>
+            <Button variant="outline" size="md" onClick={() => setUserRegOpen(true)}>
+              + Registrar Usuario
+            </Button>
+          </>
         )}
       </div>
 
@@ -300,6 +307,13 @@ export default function StudiosView() {
         confirmLabel="Eliminar"
         confirmVariant="danger"
         onConfirm={handleDelete}
+      />
+
+      {/* Registro de usuarios (Admin General) */}
+      <UserRegistrationModal
+        open={userRegOpen}
+        onClose={() => setUserRegOpen(false)}
+        initialRole={ROLES.ADMIN_ESTUDIO}
       />
     </section>
   );

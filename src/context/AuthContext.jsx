@@ -193,6 +193,66 @@ export function AuthProvider({ children }) {
     return { success: true, user };
   };
 
+  /**
+   * Registra un nuevo usuario con credenciales de login (email + PIN).
+   * Control de acceso por rol:
+   * - Admin General: puede crear cualquier rol con cualquier studioId
+   * - Admin de Estudio: solo puede crear INSTRUCTOR o ALUMNA con su propio studioId
+   *
+   * Cuando el backend esté listo, esta función apuntará a la tabla de usuarios
+   * donde se guardan los correos y credenciales.
+   */
+  const registerUser = (userData) => {
+    const { email, pin, role, studioId, name } = userData;
+
+    // Validar que el email no exista ya
+    const emailExists = mockUsers.some((u) => u.email === email);
+    if (emailExists) {
+      return { success: false, error: 'El correo electrónico ya está registrado' };
+    }
+
+    // Validar PIN mínimo 4 dígitos
+    if (!pin || pin.length < 4) {
+      return { success: false, error: 'El PIN debe tener al menos 4 dígitos' };
+    }
+
+    // Control de acceso por rol del solicitante
+    if (currentUser.role === ROLES.ADMIN_ESTUDIO) {
+      // Admin de estudio solo puede crear instructores o alumnas de su propio estudio
+      if (role !== ROLES.INSTRUCTOR && role !== ROLES.ALUMNA) {
+        return {
+          success: false,
+          error: 'Solo puedes registrar instructores o alumnas',
+        };
+      }
+      if (studioId !== currentUser.studioId) {
+        return {
+          success: false,
+          error: 'Solo puedes registrar usuarios de tu propio estudio',
+        };
+      }
+    }
+
+    if (currentUser.role === ROLES.ADMIN_GENERAL) {
+      // Admin general puede crear cualquier rol
+      // Si no se especifica studioId para admin_estudio, queda null (acceso a todos)
+    }
+
+    const newUser = {
+      id: `user-${Date.now()}`,
+      role,
+      studioId: studioId || null,
+      name: name || email.split('@')[0],
+      email,
+      pin,
+      avatar: `https://i.pravatar.cc/150?u=${Date.now()}`,
+    };
+
+    mockUsers.push(newUser);
+
+    return { success: true, user: newUser };
+  };
+
   const logout = () => {
     setCurrentUser(null);
     setIsAuthenticated(false);
@@ -219,6 +279,7 @@ export function AuthProvider({ children }) {
         logout,
         requestPasswordReset,
         resetPassword,
+        registerUser,
         // Roles
         isAdminGeneral,
         isAdminEstudio,

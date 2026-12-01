@@ -19,7 +19,7 @@ export function DataProvider({ children }) {
   const [instructors, setInstructors] = useState(initialInstructors);
   const [classes, setClasses] = useState(initialClasses);
   const [payments, setPayments] = useState(initialPayments);
-  const [plans] = useState(initialPlans);
+  const [plans, setPlans] = useState(initialPlans);
   const [memberships, setMemberships] = useState(initialMemberships);
 
   // === CLIENTS CRUD ===
@@ -82,6 +82,21 @@ export function DataProvider({ children }) {
     setPayments((prev) => prev.filter((p) => p.id !== id));
   };
 
+  // === PLANS CRUD ===
+  const addPlan = (plan) => {
+    const newPlan = { ...plan, id: `plan-${Date.now()}` };
+    setPlans((prev) => [...prev, newPlan]);
+    return newPlan;
+  };
+
+  const updatePlan = (id, updates) => {
+    setPlans((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
+  };
+
+  const deletePlan = (id) => {
+    setPlans((prev) => prev.filter((p) => p.id !== id));
+  };
+
   // === MEMBERSHIPS CRUD ===
   const addMembership = (membership) => {
     const newMem = { ...membership, id: `mem-${Date.now()}` };
@@ -106,6 +121,7 @@ export function DataProvider({ children }) {
         classes,
         payments,
         plans,
+        setPlans,
         memberships,
         // Client CRUD
         addClient,
@@ -123,6 +139,10 @@ export function DataProvider({ children }) {
         addPayment,
         updatePayment,
         deletePayment,
+        // Plan CRUD
+        addPlan,
+        updatePlan,
+        deletePlan,
         // Membership CRUD
         addMembership,
         updateMembership,

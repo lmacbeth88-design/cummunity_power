@@ -11,7 +11,7 @@ import MembershipForm from './components/MembershipForm';
 
 export default function MembershipsView() {
   const { currentStudio } = useStudio();
-  const { plans, memberships, clients, addMembership, updateMembership, deleteMembership } = useData();
+  const { plans, memberships, clients, addPlan, updatePlan, deletePlan, addMembership, updateMembership, deleteMembership } = useData();
 
   const [activeTab, setActiveTab] = useState('asignadas');
   const [filterStatus, setFilterStatus] = useState('');
@@ -27,12 +27,8 @@ export default function MembershipsView() {
   const [planFormOpen, setPlanFormOpen] = useState(false);
   const [editingPlan, setEditingPlan] = useState(null);
   const [deletePlanTarget, setDeletePlanTarget] = useState(null);
-  const [localPlans, setLocalPlans] = useState(plans);
 
-  // Sync plans from context (in case they change)
-  useMemo(() => setLocalPlans(plans), [plans]);
-
-  const studioPlans = useMemo(() => localPlans.filter((p) => p.studioId === currentStudio.id), [localPlans, currentStudio.id]);
+  const studioPlans = useMemo(() => plans.filter((p) => p.studioId === currentStudio.id), [plans, currentStudio.id]);
   const tenantClients = useMemo(() => clients.filter((c) => c.studioId === currentStudio.id), [clients, currentStudio.id]);
 
   const filteredMemberships = useMemo(() => {
@@ -59,19 +55,19 @@ export default function MembershipsView() {
   };
   const handleDeleteMem = () => { if (deleteMemTarget) { deleteMembership(deleteMemTarget.id); setDeleteMemTarget(null); } };
 
-  // Handlers — Planes (local state, no DataContext yet)
+  // Handlers — Planes (usando DataContext)
   const handleAddPlan = () => { setEditingPlan(null); setPlanFormOpen(true); };
   const handleEditPlan = (plan) => { setEditingPlan(plan); setPlanFormOpen(true); };
   const handleSavePlan = (data) => {
     if (editingPlan) {
-      setLocalPlans((prev) => prev.map((p) => p.id === editingPlan.id ? { ...p, ...data } : p));
+      updatePlan(editingPlan.id, data);
     } else {
-      setLocalPlans((prev) => [...prev, { ...data, id: `plan-${Date.now()}` }]);
+      addPlan({ ...data, studioId: currentStudio.id, id: `plan-${Date.now()}` });
     }
   };
   const handleDeletePlan = () => {
     if (deletePlanTarget) {
-      setLocalPlans((prev) => prev.filter((p) => p.id !== deletePlanTarget.id));
+      deletePlan(deletePlanTarget.id);
       setDeletePlanTarget(null);
     }
   };

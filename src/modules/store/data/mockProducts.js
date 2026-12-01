@@ -12,6 +12,20 @@ export const PRODUCT_CATEGORIES = {
 
 export const mockProducts = [
   {
+    id: 'prod-011',
+    name: 'Tubo para Pole dance',
+    category: PRODUCT_CATEGORIES.EQUIPAMIENTO,
+    price: 4500,
+    currency: 'MXN',
+    description: 'Tubo para pole dance, ambas funciones (estático y giratorio).',
+    image: '/assets/images/tubo-pole.jpg',
+    sizes: null,
+    colors: null,
+    inStock: true,
+    featured: false,
+    studioId: null,
+  },
+  {
     id: 'prod-001',
     name: 'Top deportivo Pole Grip',
     category: PRODUCT_CATEGORIES.ROPA,
@@ -149,20 +163,6 @@ export const mockProducts = [
     colors: ['Negro', 'Morado oscuro'],
     inStock: true,
     featured: true,
-    studioId: null,
-  },
-  {
-    id: 'prod-011',
-    name: 'Tubo para Pole dance',
-    category: PRODUCT_CATEGORIES.EQUIPAMIENTO,
-    price: 4500,
-    currency: 'MXN',
-    description: 'Tubo para pole dance, ambas funciones (estático y giratorio).',
-    image: '/assets/images/tubo-pole.jpg',
-    sizes: null,
-    colors: null,
-    inStock: true,
-    featured: false,
     studioId: null,
   },
 ];

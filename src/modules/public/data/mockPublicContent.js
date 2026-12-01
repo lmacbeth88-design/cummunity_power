@@ -131,7 +131,7 @@ export const mockEvents = [
 
 // Carrusel: imágenes/logos de los estudios socios (fácil de editar)
 export const carouselItems = [
-  { id: 'studio-001', name: 'AR-T FIT', emoji: '💜', tagline: '#VenAVolarConNosotros' },
+  { id: 'studio-001', name: 'AR-T FIT', logo: '/assets/images/logo-ar-t-fit.jpg', tagline: '#VenAVolarConNosotros' },
   { id: 'studio-002', name: 'Community Power Polanco', emoji: '🌟', tagline: 'Pole · Aerial · Flex' },
   { id: 'studio-003', name: 'Aerial Flow Studio', emoji: '🎪', tagline: 'Fluye en el aire' },
   { id: 'studio-004', name: 'FitPole Gym Naucalpan', emoji: '💪', tagline: 'Fitness + Pole' },

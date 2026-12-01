@@ -27,7 +27,7 @@ export const mockUsers = [
     studioId: 'studio-001',
     name: 'Andrea Molina',
     email: 'andrea@skypole.cl',
-    avatar: 'https://i.pravatar.cc/150?img=60',
+    avatar: null,
     pin: '1234',
   },
   {
@@ -36,7 +36,7 @@ export const mockUsers = [
     studioId: 'studio-002',
     name: 'Paula Navarro',
     email: 'paula@skypolenorte.cl',
-    avatar: 'https://i.pravatar.cc/150?img=61',
+    avatar: null,
     pin: '5678',
   },
   // Instructoras

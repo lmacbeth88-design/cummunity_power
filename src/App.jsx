@@ -27,8 +27,14 @@ function AuthenticatedApp() {
         return <InstructorDashboard />;
       case ROLES.ALUMNA:
         return <AlumnaDashboard />;
-      default:
+      case ROLES.ADMIN_GENERAL:
         return <DashboardView />;
+      default:
+        // Admin de Estudio: dashboard propio de su estudio (sin gestión global)
+        return <div className="p-4">
+          <h2 className="text-lg font-bold text-[#F5F5F7]">Panel de tu estudio</h2>
+          <p className="text-sm text-[#A1A1AA]">Gestiona tus alumnas, clases y pagos desde el menú lateral.</p>
+        </div>;
     }
   };
 

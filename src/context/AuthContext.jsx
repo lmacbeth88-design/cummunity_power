@@ -102,6 +102,78 @@ const AuthContext = createContext(null);
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [passwordResetRequests, setPasswordResetRequests] = useState([]);
+
+  /**
+   * Genera un token temporal para recuperación de PIN.
+   */
+  const generateResetToken = () =>
+    Math.random().toString(36).substring(2, 15) +
+    Math.random().toString(36).substring(2, 15);
+
+  /**
+   * Solicita recuperación de PIN por email.
+   * Busca al usuario por email y registra un token de reseteo.
+   * (En producción enviaría un email real con el enlace de reseteo).
+   */
+  const requestPasswordReset = (email) => {
+    const user = mockUsers.find((u) => u.email === email);
+    if (!user) {
+      // No revelar si el email existe o no (seguridad)
+      return {
+        success: true,
+        message: 'Si el email está registrado, recibirás un enlace para restablecer tu PIN.',
+      };
+    }
+
+    const token = generateResetToken();
+    const expiresAt = Date.now() + 15 * 60 * 1000; // 15 minutos
+
+    setPasswordResetRequests((prev) => [
+      ...prev.filter((r) => r.userId !== user.id),
+      { userId: user.id, email, token, expiresAt },
+    ]);
+
+    return {
+      success: true,
+      message: 'Se ha enviado un enlace de recuperación a tu correo.',
+      // En entorno de desarrollo/mock se expone el token para probar:
+      __devToken: token,
+      __devUser: user,
+    };
+  };
+
+  /**
+   * Restablece el PIN de un usuario usando un token válido.
+   */
+  const resetPassword = (token, newPin) => {
+    const request = passwordResetRequests.find(
+      (r) => r.token === token && Date.now() < r.expiresAt
+    );
+
+    if (!request) {
+      return { success: false, error: 'Token inválido o expirado' };
+    }
+
+    if (!newPin || newPin.length < 4) {
+      return { success: false, error: 'El PIN debe tener al menos 4 dígitos' };
+    }
+
+    const userIndex = mockUsers.findIndex((u) => u.id === request.userId);
+    if (userIndex === -1) {
+      return { success: false, error: 'Usuario no encontrado' };
+    }
+
+    // Actualizar el PIN del usuario (mutación sobre el array mock)
+    mockUsers[userIndex].pin = newPin;
+
+    // Eliminar el token usado
+    setPasswordResetRequests((prev) =>
+      prev.filter((r) => r.token !== token)
+    );
+
+    return { success: true, message: 'PIN restablecido correctamente' };
+  };
 
   /**
    * Login por ID o email + PIN.
@@ -145,6 +217,8 @@ export function AuthProvider({ children }) {
         isAuthenticated,
         login,
         logout,
+        requestPasswordReset,
+        resetPassword,
         // Roles
         isAdminGeneral,
         isAdminEstudio,

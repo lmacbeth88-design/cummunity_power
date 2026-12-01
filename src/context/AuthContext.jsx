@@ -258,6 +258,33 @@ export function AuthProvider({ children }) {
     setIsAuthenticated(false);
   };
 
+  /**
+   * Actualiza el nombre y/o foto de perfil del usuario autenticado.
+   */
+  const updateProfile = (updates) => {
+    if (!currentUser) {
+      return { success: false, error: 'Usuario no autenticado' };
+    }
+
+    setCurrentUser((prev) => ({
+      ...prev,
+      ...(updates.name !== undefined && { name: updates.name }),
+      ...(updates.avatar !== undefined && { avatar: updates.avatar }),
+    }));
+
+    // También actualizar en mockUsers para persistencia en la sesión
+    const userIndex = mockUsers.findIndex((u) => u.id === currentUser.id);
+    if (userIndex !== -1) {
+      mockUsers[userIndex] = {
+        ...mockUsers[userIndex],
+        ...(updates.name !== undefined && { name: updates.name }),
+        ...(updates.avatar !== undefined && { avatar: updates.avatar }),
+      };
+    }
+
+    return { success: true, user: currentUser };
+  };
+
   // Helpers de permisos
   const isAdminGeneral = currentUser?.role === ROLES.ADMIN_GENERAL;
   const isAdminEstudio = currentUser?.role === ROLES.ADMIN_ESTUDIO;
@@ -277,6 +304,7 @@ export function AuthProvider({ children }) {
         isAuthenticated,
         login,
         logout,
+        updateProfile,
         requestPasswordReset,
         resetPassword,
         registerUser,

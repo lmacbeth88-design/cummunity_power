@@ -35,10 +35,15 @@ function getPanelTabs(role) {
 }
 
 export default function Layout({ children, views = {} }) {
-  const { currentUser, logout, canAccessCommunity, canAccessChat, canManageStudio } = useAuth();
+  const { currentUser, logout, canAccessCommunity, canAccessChat, canManageStudio, updateProfile } = useAuth();
   const [activeSection, setActiveSection] = useState(SECTIONS.PANEL);
   const panelTabs = getPanelTabs(currentUser?.role);
   const [activePanelTab, setActivePanelTab] = useState(panelTabs[0]);
+
+  // Modal de edición de perfil (foto y nombre)
+  const [editProfileOpen, setEditProfileOpen] = useState(false);
+  const [newName, setNewName] = useState(currentUser?.name || '');
+  const [newAvatar, setNewAvatar] = useState(currentUser?.avatar || '');
 
   // Secciones disponibles según permisos
   const sections = [
@@ -76,7 +81,14 @@ export default function Layout({ children, views = {} }) {
         {/* Derecha: Selector + Usuario + Logout */}
         <div className="flex items-center gap-3">
           {canManageStudio && <StudioSelector />}
-          <div className="hidden sm:flex items-center gap-2">
+          <div
+            className="hidden sm:flex items-center gap-2 cursor-pointer"
+            onClick={() => {
+              setNewName(currentUser?.name || '');
+              setNewAvatar(currentUser?.avatar || '');
+              setEditProfileOpen(true);
+            }}
+          >
             <Avatar src={currentUser?.avatar} name={currentUser?.name || ''} size="xs" />
             <div className="hidden lg:block">
               <span className="text-xs text-[#F5F5F7]">{currentUser?.name}</span>
@@ -144,6 +156,66 @@ export default function Layout({ children, views = {} }) {
           </button>
         ))}
       </footer>
+
+      {/* Modal: Editar foto y nombre de perfil */}
+      {editProfileOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm" onClick={(e) => {
+          if (e.target === e.currentTarget) setEditProfileOpen(false);
+        }}>
+          <div className="bg-[#1a1924] rounded-2xl p-6 w-full max-w-sm border border-white/10 shadow-2xl glass-glow-cyan mx-4">
+            <h2 className="text-lg font-bold text-[#F5F5F7] mb-4">Editar perfil</h2>
+            
+            <div className="flex items-center gap-4 mb-6">
+              <div className="relative">
+                <Avatar src={newAvatar || undefined} name={newName} size="lg" className="cursor-pointer" />
+                <button
+                  type="button"
+                  onClick={() => setNewAvatar('')}
+                  className="absolute bottom-0 right-0 bg-purple-600 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs hover:bg-purple-500"
+                  title="Quitar foto"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="flex-1">
+                <label className="block text-xs text-[#A1A1AA] mb-1">URL de la foto (avatar)</label>
+                <input
+                  type="text"
+                  value={newAvatar}
+                  onChange={(e) => setNewAvatar(e.target.value)}
+                  placeholder="https://ejemplo.com/foto.jpg"
+                  className="w-full bg-[#12111D] border border-white/20 rounded-lg px-3 py-2 text-sm text-[#F5F5F7] focus:border-purple-400 focus:outline-none"
+                />
+              </div>
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-xs text-[#A1A1AA] mb-1">Nombre</label>
+              <input
+                type="text"
+                value={newName}
+                onChange={(e) => setNewName(e.target.value)}
+                placeholder="Tu nombre"
+                className="w-full bg-[#12111D] border border-white/20 rounded-lg px-3 py-2 text-sm text-[#F5F5F7] focus:border-purple-400 focus:outline-none"
+              />
+            </div>
+
+            <div className="flex justify-end gap-3">
+              <Button variant="outline" size="sm" onClick={() => setEditProfileOpen(false)}>Cancelar</Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  updateProfile({ name: newName.trim() || undefined, avatar: newAvatar.trim() || undefined });
+                  setEditProfileOpen(false);
+                }}
+              >
+                Guardar
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

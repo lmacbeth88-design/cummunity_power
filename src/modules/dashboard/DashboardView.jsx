@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { useStudio } from '../../context/StudioContext';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
-import { MetricCard, Card, Avatar, Badge, ProgressBar, SearchBar, Button } from '../../components/ui';
+import { MetricCard, Card, Avatar, Badge, ProgressBar, SearchBar } from '../../components/ui';
 import { STATUS } from '../clients/data/mockClients';
 import { PAYMENT_STATUS } from '../billing/data/mockPayments';
 import { CLASS_STATUS, DAYS } from '../schedule/data/mockClasses';

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { Modal, Input, Select, Avatar, Button } from '../../../components/ui';
+import { Modal, Input, Select, Avatar } from '../../../components/ui';
 import { LEVELS, STATUS } from '../data/mockClients';
 
 const DISCIPLINES = ['Pole Sport', 'Pole Exotic', 'Aerial Hoop', 'Flexibilidad'];

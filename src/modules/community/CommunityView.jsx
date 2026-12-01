@@ -24,7 +24,7 @@ const initialComments = {
  * Tablón de anuncios de la comunidad con sistema de comentarios.
  */
 export default function CommunityView() {
-  const { currentUser, canPublishEvents, isAdminGeneral, isAdminEstudio } = useAuth();
+  const { currentUser, isAdminGeneral, isAdminEstudio } = useAuth();
   const canModerate = isAdminGeneral || isAdminEstudio;
   const [search, setSearch] = useState('');
   const [filterType, setFilterType] = useState('');

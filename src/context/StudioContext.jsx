@@ -43,7 +43,7 @@ export function StudioProvider({ children }) {
     setStudios((prev) => prev.filter((s) => s.id !== id));
     // Si el estudio actual fue eliminado, cambiar al primero
     if (currentStudio?.id === id) {
-      setCurrentStudio((prev) => {
+      setCurrentStudio((_prev) => {
         const remaining = studios.filter((s) => s.id !== id);
         return remaining[0] || null;
       });

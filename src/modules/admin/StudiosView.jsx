@@ -7,7 +7,6 @@ import {
   Button,
   SearchBar,
   MetricCard,
-  Avatar,
   Modal,
 } from '../../components/ui';
 import StudioForm from './components/StudioForm';
@@ -29,7 +28,7 @@ import { STUDIO_STATUS } from './data/mockStudios';
 export default function StudiosView() {
   const { studios, platformStats, addStudio, updateStudio, deleteStudio, toggleStudioStatus } =
     useStudio();
-  const { currentUser, isAdminGeneral } = useAuth();
+  const { isAdminGeneral } = useAuth();
 
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');

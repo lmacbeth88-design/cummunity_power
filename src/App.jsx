@@ -17,17 +17,6 @@ import MembershipsView from './modules/memberships/MembershipsView';
 import MessagingView from './modules/messaging/MessagingView';
 import StudiosView from './modules/admin/StudiosView';
 
-function PlaceholderView({ title, description }) {
-  return (
-    <div className="flex items-center justify-center h-64 rounded-xl border border-dashed border-white/10">
-      <div className="text-center">
-        <p className="text-[#F5F5F7] font-medium mb-1">{title}</p>
-        <p className="text-[#A1A1AA] text-sm">{description}</p>
-      </div>
-    </div>
-  );
-}
-
 function AuthenticatedApp() {
   const { currentUser } = useAuth();
 

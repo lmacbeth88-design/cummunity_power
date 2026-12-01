@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useData } from '../../context/DataContext';
-import { Card, Avatar, Badge, MetricCard, ProgressBar } from '../../components/ui';
+import { Card, Avatar, Badge, MetricCard } from '../../components/ui';
 import { CLASS_STATUS, DAYS } from '../schedule/data/mockClasses';
 
 /**
@@ -10,7 +10,7 @@ import { CLASS_STATUS, DAYS } from '../schedule/data/mockClasses';
  */
 export default function InstructorDashboard() {
   const { currentUser } = useAuth();
-  const { classes, clients, memberships } = useData();
+  const { classes, clients } = useData();
 
   // Clases de este instructor
   const myClasses = useMemo(() => {

@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef, useEffect } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { mockConversations, mockMessages } from './data/mockMessages';
-import { Avatar, Badge, Button, Card } from '../../components/ui';
+import { Avatar } from '../../components/ui';
 
 /**
  * Sistema de mensajería en tiempo real (mock).

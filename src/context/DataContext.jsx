@@ -1,5 +1,5 @@
 import { createContext, useContext, useState } from 'react';
-import { mockClients as initialClients, LEVELS, STATUS } from '../modules/clients/data/mockClients';
+import { mockClients as initialClients } from '../modules/clients/data/mockClients';
 import { mockInstructors as initialInstructors } from '../modules/clients/data/mockInstructors';
 import { mockClasses as initialClasses } from '../modules/schedule/data/mockClasses';
 import { mockPayments as initialPayments } from '../modules/billing/data/mockPayments';
@@ -19,7 +19,7 @@ export function DataProvider({ children }) {
   const [instructors, setInstructors] = useState(initialInstructors);
   const [classes, setClasses] = useState(initialClasses);
   const [payments, setPayments] = useState(initialPayments);
-  const [plans, setPlans] = useState(initialPlans);
+  const [plans] = useState(initialPlans);
   const [memberships, setMemberships] = useState(initialMemberships);
 
   // === CLIENTS CRUD ===
